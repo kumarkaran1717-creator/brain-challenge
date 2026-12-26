@@ -1,47 +1,708 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#10132b"><meta name="description" content="Brain Challenge — a colourful timed quiz game. Test your Maths, Science, General Knowledge and Animal knowledge."><title>Brain Challenge — Professional Edition</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10132b">
+<meta name="description" content="Brain Challenge — a colourful timed quiz game. Test your Maths, Science, General Knowledge and Animal knowledge.">
+<title>Brain Challenge — Playables Edition</title>
 <style>
-:root{color-scheme:dark;--bg:#10132b;--panel:#191e3e;--panel2:#22294f;--ink:#f7f8ff;--muted:#aab3d3;--line:#ffffff20;--violet:#8b72ff;--pink:#ff65b3;--cyan:#55e4ef;--green:#46dfa4;--red:#ff718b;--gold:#ffd166}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:18px 14px 28px;display:flex;justify-content:center;align-items:center;background:radial-gradient(ellipse at 8% 5%,#44317b70,transparent 38%),radial-gradient(ellipse at 95% 90%,#075c7070,transparent 35%),var(--bg);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink)}button,select{font:inherit}button{cursor:pointer}.app{width:100%;max-width:560px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 2px 16px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.1px}.logo{width:43px;height:43px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(135deg,var(--violet),var(--pink));font-size:24px;box-shadow:0 9px 26px #8b72ff55}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px;font-weight:800}.sound{border:1px solid var(--line);background:#ffffff0d;color:var(--ink);border-radius:999px;padding:9px 12px;font-size:13px;font-weight:800}.card{background:linear-gradient(155deg,#22284ff5,#171b37f7);border:1px solid var(--line);border-radius:27px;padding:clamp(19px,5vw,27px);box-shadow:0 24px 70px #0006;backdrop-filter:blur(14px)}.hidden{display:none!important}.eyebrow{font-size:11px;font-weight:900;letter-spacing:1.8px;color:var(--cyan);text-transform:uppercase}.hero h1{font-size:clamp(34px,9vw,48px);line-height:1.02;letter-spacing:-1.8px;margin:13px 0}.gradient{background:linear-gradient(90deg,var(--cyan),#b9a0ff,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}.lead{color:var(--muted);line-height:1.6;margin:0}.hero-art{height:130px;margin:22px 0;border-radius:22px;display:grid;place-items:center;font-size:67px;background:radial-gradient(circle at 25% 20%,#ffffff50,transparent 22%),linear-gradient(120deg,#6652df,#d44ca4 55%,#12a9c0);position:relative;overflow:hidden}.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #ffffff50;border-radius:50%;width:190px;height:190px}.hero-art:after{width:260px;height:260px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:17px 0}.stat{background:#ffffff0c;border:1px solid #ffffff12;border-radius:15px;padding:12px 7px;text-align:center}.stat b{display:block;font-size:20px}.stat span{display:block;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.6px;margin-top:3px}.player-field{margin:18px 0 8px}.player-field label{display:block;color:var(--muted);font-size:11px;font-weight:900;letter-spacing:.8px;margin-bottom:7px}.player-field input{width:100%;padding:14px 13px;border-radius:13px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);outline:none;font:inherit}.player-field input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #55e4ef20}.player-tag{color:var(--cyan);font-size:12px;font-weight:850;margin:4px 0 0}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 13px}.field label{display:block;color:var(--muted);font-size:11px;font-weight:900;letter-spacing:.8px;margin-bottom:7px}.field select{width:100%;padding:13px 11px;border-radius:13px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);outline:none}.primary,.secondary{width:100%;border-radius:15px;padding:15px 17px;font-weight:900;border:0;transition:transform .15s,filter .15s}.primary{color:white;background:linear-gradient(100deg,#7665f6,#d64ca9);box-shadow:0 10px 25px #8b72ff3d}.secondary{margin-top:10px;color:var(--ink);background:#ffffff0d;border:1px solid var(--line)}.primary:active,.secondary:active,.option:active{transform:scale(.985)}.note{text-align:center;color:var(--muted);font-size:11px;line-height:1.5;margin:13px 0 0}.best{display:flex;justify-content:center;gap:7px;color:var(--gold);font-size:12px;font-weight:800;margin:8px 0 13px}.game-head{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px;font-weight:850}.timer{color:var(--cyan);font-size:15px;font-weight:950;font-variant-numeric:tabular-nums}.timer.warn{color:var(--red);animation:pulse .7s infinite alternate}.progress-track{height:8px;background:#ffffff18;border-radius:99px;overflow:hidden;margin:13px 0 19px}.progress{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));border-radius:99px;transition:width .25s}.game-stats{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px;font-weight:800}.question{font-size:clamp(21px,5.5vw,26px);line-height:1.3;font-weight:900;margin:19px 0 18px}.options{display:grid;gap:10px}.option{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px;border:1px solid var(--line);border-radius:15px;background:#ffffff09;color:var(--ink);font-weight:750;min-height:56px;transition:background .15s,border .15s,transform .15s}.letter{width:32px;height:32px;flex:0 0 32px;border-radius:10px;display:grid;place-items:center;background:#ffffff14;color:var(--cyan);font-weight:950}.option.correct{border-color:var(--green);background:#46dfa429;box-shadow:0 0 0 2px #46dfa41c;animation:pop .22s}.option.correct .letter{background:var(--green);color:#10251e}.option.wrong{border-color:var(--red);background:#ff718b25;animation:shake .25s}.option.wrong .letter{background:var(--red);color:#35131b}.option:disabled{opacity:1;cursor:default}.feedback{min-height:25px;margin:13px 0 7px;font-size:14px;font-weight:850}.feedback.good{color:var(--green)}.feedback.bad{color:var(--red)}.next{margin-top:4px}.result{text-align:center}.result-icon{font-size:64px;margin:7px 0}.result h1{font-size:clamp(30px,8vw,40px);margin:8px 0}.score{font-size:clamp(48px,13vw,62px);font-weight:1000;line-height:1.1;margin:14px 0 5px;background:linear-gradient(90deg,var(--cyan),#b9a0ff,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}.result-sub{color:var(--muted);font-size:13px}.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:20px 0}.result-grid .stat b{font-size:22px}.result-grid .stat span{font-size:9px}.new-best{color:var(--gold);font-size:12px;font-weight:900;margin:8px 0}.leaderboard{margin:16px 0 0;padding:15px;background:#ffffff09;border:1px solid var(--line);border-radius:16px}.leaderboard h2{font-size:17px;margin:0 0 10px}.leader-row{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;padding:10px 4px;border-bottom:1px solid #ffffff12;font-size:12px}.leader-row:last-child{border-bottom:0}.leader-rank{color:var(--gold);font-weight:950}.leader-name{font-weight:850;overflow-wrap:anywhere}.leader-meta{display:block;color:var(--muted);font-size:10px;margin-top:3px}.leader-points{font-weight:950;color:var(--cyan);font-variant-numeric:tabular-nums}.leader-empty{color:var(--muted);font-size:12px;line-height:1.5}.leader-actions{display:flex;gap:8px;margin-top:10px}.leader-actions button{flex:1;width:auto;margin:0;padding:11px 8px;font-size:12px}.footer{text-align:center;color:#7781a8;font-size:10px;margin:13px 0 0}
-@keyframes pop{50%{transform:scale(1.025)}}@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}@keyframes pulse{to{opacity:.55}}@media(max-width:390px){body{padding:12px 10px 22px}.card{padding:18px}.stats{gap:6px}.stat{padding:10px 5px}.fields{gap:8px}}
-</style></head>
-<body><main class="app">
-<header class="top"><div class="brand"><div class="logo">🧠</div><div>Brain Challenge<small>PROFESSIONAL EDITION</small></div></div><button class="sound" id="soundBtn" type="button" aria-label="Toggle sound">🔊 Sound On</button></header>
-<section class="card hero" id="homeScreen"><div class="eyebrow">Ready to level up?</div><h1>Think fast.<br><span class="gradient">Play smart.</span></h1><p class="lead">Challenge your mind with quick questions, beat the clock and build your high score.</p><div class="hero-art" aria-hidden="true">🧠✨</div><div class="stats"><div class="stat"><b>40</b><span>QUESTIONS IN BANK</span></div><div class="stat"><b>15 sec</b><span>PER QUESTION</span></div><div class="stat"><b>3</b><span>DIFFICULTY LEVELS</span></div></div><div class="player-field"><label for="playerName">YOUR NICKNAME</label><input id="playerName" type="text" maxlength="16" autocomplete="nickname" placeholder="Enter your nickname"><div class="note" style="text-align:left;margin-top:6px">Up to 16 characters · Saved on this device</div></div><div class="fields"><div class="field"><label for="difficulty">DIFFICULTY</label><select id="difficulty"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select></div><div class="field"><label for="category">CATEGORY</label><select id="category"><option value="all">All topics</option><option value="math">Maths</option><option value="science">Science</option><option value="general">General Knowledge</option><option value="animals">Animals</option></select></div></div><div class="best" id="bestScore">🏆 Personal best: 0</div><div class="leaderboard"><h2>🏅 Personal Leaderboard</h2><div id="leaderboardList" class="leader-empty">Complete a challenge to appear here.</div><div class="leader-actions"><button class="secondary" id="refreshLeaderboard" type="button">↻ Refresh scores</button><button class="secondary" id="clearLeaderboard" type="button">Clear my scores</button></div></div><button class="primary" id="startBtn">Start Challenge&nbsp; →</button><p class="note">20 questions in All Topics · 10 questions per category<br>Free to play · No sign-up required</p></section>
-<section class="card hidden" id="gameScreen"><div class="player-tag" id="gamePlayer"></div><div class="game-head"><span id="questionCount">QUESTION 1 / 20</span><span class="timer" id="timer">⏱ 15s</span></div><div class="progress-track"><div class="progress" id="progress"></div></div><div class="game-stats"><span id="scoreLabel">⭐ 0 points</span><span id="streakLabel">🔥 0 streak</span></div><div class="question" id="questionText"></div><div class="options" id="options"></div><div class="feedback" id="feedback" aria-live="polite"></div><button class="primary next hidden" id="nextBtn">Next Question&nbsp; →</button></section>
-<section class="card result hidden" id="resultScreen"><div class="eyebrow">Challenge complete</div><div class="result-icon" id="resultIcon">🏆</div><h1 id="resultTitle">Brilliant work!</h1><p class="lead" id="resultMessage">You completed the challenge.</p><div class="player-tag" id="resultPlayer"></div><div class="score" id="finalScore">0</div><div class="result-sub" id="scoreOutOf">POINTS</div><div class="result-grid"><div class="stat"><b id="correctCount">0</b><span>CORRECT</span></div><div class="stat"><b id="accuracy">0%</b><span>ACCURACY</span></div><div class="stat"><b id="bestStreak">0</b><span>BEST STREAK</span></div></div><div class="new-best hidden" id="newBest">🏆 NEW PERSONAL BEST!</div><button class="primary" id="restartBtn">↻ Try Again</button><button class="secondary" id="homeBtn">⌂ Home — Choose another game</button><button class="secondary" id="shareBtn">↗ Share My Score</button><p class="note">Keep practising and beat your personal best!</p></section>
-<div class="footer">BRAIN CHALLENGE · THINK FAST · HAVE FUN</div></main>
+:root{
+  color-scheme:dark;
+  --bg:#10132b;--panel:#191e3e;--panel2:#22294f;--ink:#f7f8ff;--muted:#aab3d3;
+  --line:#ffffff20;--violet:#8b72ff;--pink:#ff65b3;--cyan:#55e4ef;--green:#46dfa4;--red:#ff718b;--gold:#ffd166;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100dvh;overscroll-behavior:none}
+body{
+  padding:max(14px,env(safe-area-inset-top)) 14px max(22px,env(safe-area-inset-bottom));
+  display:flex;justify-content:center;align-items:center;
+  background:
+    radial-gradient(ellipse at 8% 5%,#44317b70,transparent 38%),
+    radial-gradient(ellipse at 95% 90%,#075c7070,transparent 35%),
+    var(--bg);
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  color:var(--ink);
+}
+button,select,input{font:inherit}
+button{cursor:pointer;touch-action:manipulation}
+.app{width:100%;max-width:560px;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 2px 14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.1px}
+.logo{
+  width:42px;height:42px;display:grid;place-items:center;border-radius:14px;
+  background:linear-gradient(135deg,var(--violet),var(--pink));font-size:23px;
+  box-shadow:0 9px 26px #8b72ff55;
+}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px;font-weight:800}
+.sound{
+  border:1px solid var(--line);background:#ffffff0d;color:var(--ink);
+  border-radius:999px;padding:9px 13px;font-size:13px;font-weight:800;
+}
+.card{
+  background:linear-gradient(155deg,#22284ff5,#171b37f7);
+  border:1px solid var(--line);border-radius:26px;
+  padding:clamp(18px,4.5vw,26px);box-shadow:0 24px 70px #0006;
+  backdrop-filter:blur(14px);position:relative;overflow:hidden;
+}
+.hidden{display:none!important}
+.eyebrow{font-size:11px;font-weight:900;letter-spacing:1.8px;color:var(--cyan);text-transform:uppercase}
+.hero h1{font-size:clamp(32px,8.5vw,46px);line-height:1.03;letter-spacing:-1.6px;margin:10px 0}
+.gradient{background:linear-gradient(90deg,var(--cyan),#b9a0ff,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);line-height:1.55;margin:0;font-size:14px}
+.hero-art{
+  height:106px;margin:16px 0;border-radius:20px;display:grid;place-items:center;font-size:56px;
+  background:radial-gradient(circle at 25% 20%,#ffffff50,transparent 22%),linear-gradient(120deg,#6652df,#d44ca4 55%,#12a9c0);
+  position:relative;overflow:hidden;
+}
+.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #ffffff45;border-radius:50%;width:180px;height:180px}
+.hero-art:after{width:250px;height:250px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.stat{background:#ffffff0c;border:1px solid #ffffff12;border-radius:14px;padding:10px 6px;text-align:center}
+.stat b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.stat span{display:block;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.6px;margin-top:3px}
+.player-field{margin:14px 0 8px}
+.player-field label,.field label{display:block;color:var(--muted);font-size:11px;font-weight:900;letter-spacing:.8px;margin-bottom:6px}
+.player-field input{
+  width:100%;padding:12px 13px;border-radius:13px;border:1px solid var(--line);
+  background:var(--panel2);color:var(--ink);outline:none;
+}
+.player-field input:focus,.field select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #55e4ef20}
+.player-tag{color:var(--cyan);font-size:12px;font-weight:850;margin:4px 0 0}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 10px}
+.field select{width:100%;padding:12px 10px;border-radius:13px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);outline:none}
+.primary,.secondary{width:100%;border-radius:15px;padding:14px 16px;font-weight:900;border:0;transition:transform .14s,filter .14s}
+.primary{color:#fff;background:linear-gradient(100deg,#7665f6,#d64ca9);box-shadow:0 10px 25px #8b72ff3d}
+.secondary{margin-top:10px;color:var(--ink);background:#ffffff0d;border:1px solid var(--line)}
+.danger{color:#ffd6df;background:#ff718b24;border:1px solid #ff718b66}
+.primary:active,.secondary:active,.option:active{transform:scale(.982)}
+.note{text-align:center;color:var(--muted);font-size:11px;line-height:1.5;margin:11px 0 0}
+.best{display:flex;justify-content:center;gap:7px;color:var(--gold);font-size:12px;font-weight:850;margin:8px 0 10px}
+.game-head{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px;font-weight:850}
+.diff-pill{display:inline-block;padding:3px 8px;border-radius:99px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.7px;margin-left:6px;background:#ffffff14;color:var(--cyan)}
+.diff-pill.easy{background:#46dfa422;color:var(--green)}
+.diff-pill.medium{background:#ffd16622;color:var(--gold)}
+.diff-pill.hard{background:#ff718b22;color:var(--red)}
+.timer{color:var(--cyan);font-size:15px;font-weight:950;font-variant-numeric:tabular-nums}
+.timer.warn{color:var(--red);animation:pulse .65s infinite alternate}
+.timer-track,.progress-track{height:7px;background:#ffffff16;border-radius:99px;overflow:hidden}
+.timer-track{margin:8px 0 10px}
+.timer-bar{height:100%;width:100%;background:var(--green);transition:width .12s linear,background-color .25s}
+.progress-track{margin:0 0 14px}
+.progress{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));transition:width .25s}
+.game-stats{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px;font-weight:850}
+.question{font-size:clamp(20px,5.3vw,25px);line-height:1.3;font-weight:900;margin:16px 0}
+.options{display:grid;gap:10px}
+.option{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px;
+  border:1px solid var(--line);border-radius:15px;background:#ffffff09;color:var(--ink);
+  font-weight:750;min-height:54px;transition:background .15s,border .15s,transform .15s;
+  animation:enter .22s ease both;
+}
+.option:hover:not(:disabled){border-color:#ffffff45;background:#ffffff14}
+.letter{
+  width:32px;height:32px;flex:0 0 32px;border-radius:10px;display:grid;place-items:center;
+  background:#ffffff14;color:var(--cyan);font-weight:950;
+}
+.option.correct{border-color:var(--green);background:#46dfa429;box-shadow:0 0 0 2px #46dfa41c;animation:pop .24s}
+.option.correct .letter{background:var(--green);color:#10251e}
+.option.wrong{border-color:var(--red);background:#ff718b25;animation:shake .26s}
+.option.wrong .letter{background:var(--red);color:#35131b}
+.option:disabled{opacity:1;cursor:default}
+.feedback{min-height:24px;margin:12px 0 6px;font-size:14px;font-weight:850}
+.feedback.good{color:var(--green)}
+.feedback.bad{color:var(--red)}
+.result{text-align:center}
+.result-icon{font-size:58px;margin:6px 0}
+.result h1{font-size:clamp(28px,7.5vw,38px);margin:6px 0}
+.score{
+  font-size:clamp(44px,12vw,58px);font-weight:1000;line-height:1.1;margin:12px 0 4px;
+  background:linear-gradient(90deg,var(--cyan),#b9a0ff,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.result-sub{color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.6px}
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.result-grid .stat b{font-size:18px}
+.result-grid .stat span{font-size:9px}
+.new-best{color:var(--gold);font-size:12px;font-weight:900;margin:6px 0 10px}
+.leaderboard{margin:14px 0 0;padding:14px;background:#ffffff09;border:1px solid var(--line);border-radius:16px}
+.leaderboard h2{font-size:15px;margin:0 0 8px}
+.leader-row{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;padding:9px 4px;border-bottom:1px solid #ffffff12;font-size:12px}
+.leader-row:last-child{border-bottom:0}
+.leader-rank{color:var(--gold);font-weight:950}
+.leader-name{font-weight:850;overflow-wrap:anywhere}
+.leader-meta{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+.leader-points{font-weight:950;color:var(--cyan);font-variant-numeric:tabular-nums}
+.leader-empty{color:var(--muted);font-size:12px;line-height:1.5}
+.leader-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.leader-actions button{flex:1;min-width:110px;width:auto;margin:0;padding:10px 8px;font-size:12px}
+.pause-banner{
+  position:absolute;inset:0;background:#10132be6;backdrop-filter:blur(6px);
+  display:grid;place-items:center;text-align:center;padding:24px;z-index:5;
+}
+.footer{text-align:center;color:#7781a8;font-size:10px;margin:12px 0 0}
+@keyframes enter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes pop{50%{transform:scale(1.025)}}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes pulse{to{opacity:.5}}
+@media(max-width:390px){.card{padding:17px}.stats{gap:6px}.fields{gap:8px}}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">🧠</div>
+      <div>Brain Challenge<small>PLAYABLES EDITION</small></div>
+    </div>
+    <button class="sound" id="soundBtn" type="button" aria-label="Toggle sound">🔊 Sound On</button>
+  </header>
+
+  <section class="card hero" id="homeScreen">
+    <div class="eyebrow">Ready to level up?</div>
+    <h1>Think fast.<br><span class="gradient">Play smart.</span></h1>
+    <p class="lead">100 curated questions with difficulty tags, speed bonuses, and streak multipliers.</p>
+    <div class="hero-art" aria-hidden="true">🧠✨</div>
+    <button class="primary" id="startBtn" type="button">Start Challenge →</button>
+    <div class="best" id="bestScore">🏆 Personal best: 0 points</div>
+
+    <div class="stats">
+      <div class="stat"><b>100</b><span>QUESTIONS</span></div>
+      <div class="stat"><b>15s</b><span>PER ROUND</span></div>
+      <div class="stat"><b>3x</b><span>DIFFICULTIES</span></div>
+    </div>
+
+    <div class="fields">
+      <div class="field">
+        <label for="difficulty">DIFFICULTY</label>
+        <select id="difficulty">
+          <option value="easy">Easy</option>
+          <option value="medium" selected>Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="category">CATEGORY</label>
+        <select id="category">
+          <option value="all">All topics</option>
+          <option value="math">Maths</option>
+          <option value="science">Science</option>
+          <option value="general">General Knowledge</option>
+          <option value="animals">Animals</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="player-field">
+      <label for="playerName">YOUR NICKNAME</label>
+      <input id="playerName" type="text" maxlength="16" autocomplete="nickname" placeholder="Enter your nickname">
+    </div>
+
+    <div class="leaderboard">
+      <h2>🏅 Personal Leaderboard</h2>
+      <div id="leaderboardList" class="leader-empty">Complete a challenge to appear here.</div>
+      <div class="leader-actions" id="leaderActions">
+        <button class="secondary" id="refreshLeaderboard" type="button">↻ Refresh</button>
+        <button class="secondary" id="clearLeaderboard" type="button">Clear scores</button>
+      </div>
+      <div class="leader-actions hidden" id="confirmClearActions">
+        <button class="secondary danger" id="confirmClearBtn" type="button">Confirm clear</button>
+        <button class="secondary" id="cancelClearBtn" type="button">Cancel</button>
+      </div>
+    </div>
+    <p class="note">Keys A–D or 1–4 answer · Enter advances</p>
+  </section>
+
+  <section class="card hidden" id="gameScreen">
+    <div class="player-tag" id="gamePlayer"></div>
+    <div class="game-head">
+      <span><span id="questionCount">QUESTION 1 / 20</span><span class="diff-pill" id="diffPill">MEDIUM</span></span>
+      <span class="timer" id="timer">⏱ 15.0s</span>
+    </div>
+    <div class="timer-track"><div class="timer-bar" id="timerBar"></div></div>
+    <div class="progress-track"><div class="progress" id="progress"></div></div>
+    <div class="game-stats">
+      <span id="scoreLabel">⭐ 0 pts</span>
+      <span id="streakLabel">🔥 0 streak</span>
+    </div>
+    <div class="question" id="questionText"></div>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <button class="primary next hidden" id="nextBtn" type="button">Next Question →</button>
+    <div class="pause-banner hidden" id="pauseBanner">
+      <div>
+        <div class="eyebrow">Game Paused</div>
+        <h2 style="margin:8px 0 14px">Take a breather</h2>
+        <button class="primary" id="resumeBtn" type="button">Resume</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card result hidden" id="resultScreen">
+    <div class="eyebrow">Challenge complete</div>
+    <div class="result-icon" id="resultIcon">🏆</div>
+    <h1 id="resultTitle">Brilliant work!</h1>
+    <p class="lead" id="resultMessage">You completed the challenge.</p>
+    <div class="player-tag" id="resultPlayer"></div>
+    <div class="score" id="finalScore">0</div>
+    <div class="result-sub" id="scoreOutOf">POINTS</div>
+    <div class="result-grid">
+      <div class="stat"><b id="correctCount">0/0</b><span>CORRECT</span></div>
+      <div class="stat"><b id="accuracy">0%</b><span>ACCURACY</span></div>
+      <div class="stat"><b id="bestStreak">0</b><span>BEST STREAK</span></div>
+    </div>
+    <div class="new-best hidden" id="newBest">🏆 NEW PERSONAL BEST!</div>
+    <button class="primary" id="restartBtn" type="button">↻ Try Again</button>
+    <button class="secondary" id="homeBtn" type="button">⌂ Home — Choose another game</button>
+    <button class="secondary" id="shareBtn" type="button">↗ Share My Score</button>
+  </section>
+
+  <div class="footer">BRAIN CHALLENGE · THINK FAST · HAVE FUN</div>
+</main>
+
 <script>
-const bank=[
-// MATHS (10)
-{cat:'math',q:'What is 12 × 8?',a:['86','92','96','108'],c:2},{cat:'math',q:'How many sides does a hexagon have?',a:['5','6','7','8'],c:1},{cat:'math',q:'What is 144 ÷ 12?',a:['10','11','12','14'],c:2},{cat:'math',q:'What is the square of 9?',a:['18','72','81','99'],c:2},{cat:'math',q:'What is 15% of 200?',a:['15','20','30','40'],c:2},{cat:'math',q:'How many degrees are in a right angle?',a:['45°','60°','90°','180°'],c:2},{cat:'math',q:'What is 7 × 7?',a:['42','48','49','56'],c:2},{cat:'math',q:'What is 3/4 written as a percentage?',a:['25%','50%','75%','80%'],c:2},{cat:'math',q:'What is the perimeter of a square with side 5 cm?',a:['10 cm','15 cm','20 cm','25 cm'],c:2},{cat:'math',q:'What is 125 + 275?',a:['300','350','400','425'],c:2},
-// SCIENCE (10)
-{cat:'science',q:'Which planet is known as the Red Planet?',a:['Venus','Mars','Jupiter','Mercury'],c:1},{cat:'science',q:'Which gas do plants absorb from the air?',a:['Oxygen','Nitrogen','Carbon dioxide','Hydrogen'],c:2},{cat:'science',q:'Which part of a plant usually absorbs water?',a:['Flower','Leaves','Stem','Roots'],c:3},{cat:'science',q:'Which natural satellite orbits Earth?',a:['The Sun','The Moon','Mars','Venus'],c:1},{cat:'science',q:'What is the boiling point of water at sea level?',a:['50°C','75°C','100°C','120°C'],c:2},{cat:'science',q:'Which organ pumps blood around the body?',a:['Lungs','Brain','Heart','Kidney'],c:2},{cat:'science',q:'What force pulls objects towards Earth?',a:['Friction','Gravity','Magnetism','Electricity'],c:1},{cat:'science',q:'Which is the closest star to Earth?',a:['Sirius','Polaris','The Sun','Vega'],c:2},{cat:'science',q:'What is H₂O commonly known as?',a:['Salt','Water','Oxygen','Hydrogen'],c:1},{cat:'science',q:'Which part of the human body helps us think?',a:['Heart','Liver','Brain','Stomach'],c:2},
-// GENERAL KNOWLEDGE (10)
-{cat:'general',q:'What is the capital of Japan?',a:['Seoul','Beijing','Bangkok','Tokyo'],c:3},{cat:'general',q:'Which ocean is the largest?',a:['Atlantic','Indian','Arctic','Pacific'],c:3},{cat:'general',q:'How many colours are traditionally named in a rainbow?',a:['5','6','7','8'],c:2},{cat:'general',q:'Which continent is the Sahara Desert in?',a:['Asia','Africa','Australia','South America'],c:1},{cat:'general',q:'What is the opposite of “ancient”?',a:['Old','Historic','Modern','Past'],c:2},{cat:'general',q:'Which instrument has black and white keys?',a:['Guitar','Piano','Flute','Drum'],c:1},{cat:'general',q:'How many minutes are there in 2 hours?',a:['100','110','120','130'],c:2},{cat:'general',q:'What is the largest planet in our solar system?',a:['Earth','Saturn','Jupiter','Neptune'],c:2},{cat:'general',q:'Which language is primarily spoken in Brazil?',a:['Spanish','Portuguese','French','English'],c:1},{cat:'general',q:'How many days are there in a leap year?',a:['364','365','366','367'],c:2},
-// ANIMALS (10)
-{cat:'animals',q:'Which animal is the largest mammal?',a:['African elephant','Blue whale','Giraffe','Hippopotamus'],c:1},{cat:'animals',q:'Which is the fastest land animal?',a:['Lion','Cheetah','Horse','Leopard'],c:1},{cat:'animals',q:'Which bird is famous for mimicking sounds?',a:['Eagle','Parrot','Penguin','Ostrich'],c:1},{cat:'animals',q:'What is a baby frog called?',a:['Cub','Calf','Tadpole','Chick'],c:2},{cat:'animals',q:'Which animal is known for changing its colour?',a:['Camel','Chameleon','Zebra','Panda'],c:1},{cat:'animals',q:'How many legs does a spider have?',a:['6','8','10','12'],c:1},{cat:'animals',q:'Which animal is often called the “ship of the desert”?',a:['Horse','Camel','Elephant','Donkey'],c:1},{cat:'animals',q:'What do pandas mainly eat?',a:['Fish','Bamboo','Grasshoppers','Fruit only'],c:1},{cat:'animals',q:'Which mammal can truly fly?',a:['Flying squirrel','Bat','Sugar glider','Lemur'],c:1},{cat:'animals',q:'What is a group of lions called?',a:['Pack','Herd','Pride','Flock'],c:2}
+const ROUND_MS = 15000;
+const bank = [
+  // ================= MATHS (25: 9 easy, 8 medium, 8 hard) =================
+  {cat:'math',diff:'easy',q:'What is 12 × 8?',a:['86','92','96','108'],c:2},
+  {cat:'math',diff:'easy',q:'How many sides does a hexagon have?',a:['5','6','7','8'],c:1},
+  {cat:'math',diff:'easy',q:'What is 144 ÷ 12?',a:['10','11','12','14'],c:2},
+  {cat:'math',diff:'easy',q:'What is the square of 9?',a:['18','72','81','99'],c:2},
+  {cat:'math',diff:'easy',q:'How many degrees are in a right angle?',a:['45°','60°','90°','180°'],c:2},
+  {cat:'math',diff:'easy',q:'What is 7 × 7?',a:['42','48','49','56'],c:2},
+  {cat:'math',diff:'easy',q:'What is the perimeter of a square with side 5 cm?',a:['10 cm','15 cm','20 cm','25 cm'],c:2},
+  {cat:'math',diff:'easy',q:'What is 125 + 275?',a:['300','350','400','425'],c:2},
+  {cat:'math',diff:'easy',q:'What is the smallest prime number?',a:['0','1','2','3'],c:2},
+  {cat:'math',diff:'medium',q:'What is 15% of 200?',a:['15','20','30','40'],c:2},
+  {cat:'math',diff:'medium',q:'What is 3/4 written as a percentage?',a:['25%','50%','75%','80%'],c:2},
+  {cat:'math',diff:'medium',q:'What is the sum of interior angles in a triangle?',a:['90°','180°','270°','360°'],c:1},
+  {cat:'math',diff:'medium',q:'Solve for x: 3x + 5 = 20.',a:['3','4','5','6'],c:2},
+  {cat:'math',diff:'medium',q:'What is the area of a triangle with base 10 and height 6?',a:['16','30','60','120'],c:1},
+  {cat:'math',diff:'medium',q:'What is 2⁵ (2 to the power of 5)?',a:['10','16','32','64'],c:2},
+  {cat:'math',diff:'medium',q:'How many sides does a nonagon have?',a:['7','8','9','10'],c:2},
+  {cat:'math',diff:'medium',q:'What is the square root of 225?',a:['13','14','15','16'],c:2},
+  {cat:'math',diff:'hard',q:'What is the value of 7! (7 factorial) divided by 6!?',a:['6','7','42','5040'],c:1},
+  {cat:'math',diff:'hard',q:'If a circle has radius 7, what is its approximate circumference (π ≈ 22/7)?',a:['22','44','88','154'],c:1},
+  {cat:'math',diff:'hard',q:'What is the next prime number after 29?',a:['30','31','33','37'],c:1},
+  {cat:'math',diff:'hard',q:'What is the sum of the first 10 positive integers (1 to 10)?',a:['45','50','55','65'],c:2},
+  {cat:'math',diff:'hard',q:'What is log₁₀(1000)?',a:['2','3','4','10'],c:1},
+  {cat:'math',diff:'hard',q:'What is the slope of the line y = 4x − 7?',a:['−7','4','7','−4'],c:1},
+  {cat:'math',diff:'hard',q:'How many diagonals does a regular pentagon have?',a:['3','5','7','10'],c:1},
+  {cat:'math',diff:'hard',q:'What is 15² − 14²?',a:['1','19','29','31'],c:2},
+
+  // ================= SCIENCE (25: 9 easy, 8 medium, 8 hard) =================
+  {cat:'science',diff:'easy',q:'Which planet is known as the Red Planet?',a:['Venus','Mars','Jupiter','Mercury'],c:1},
+  {cat:'science',diff:'easy',q:'Which gas do plants absorb from the air?',a:['Oxygen','Nitrogen','Carbon dioxide','Hydrogen'],c:2},
+  {cat:'science',diff:'easy',q:'Which part of a plant usually absorbs water?',a:['Flower','Leaves','Stem','Roots'],c:3},
+  {cat:'science',diff:'easy',q:'Which natural satellite orbits Earth?',a:['The Sun','The Moon','Mars','Venus'],c:1},
+  {cat:'science',diff:'easy',q:'What is the boiling point of water at sea level?',a:['50°C','75°C','100°C','120°C'],c:2},
+  {cat:'science',diff:'easy',q:'Which organ pumps blood around the body?',a:['Lungs','Brain','Heart','Kidney'],c:2},
+  {cat:'science',diff:'easy',q:'What force pulls objects towards Earth?',a:['Friction','Gravity','Magnetism','Electricity'],c:1},
+  {cat:'science',diff:'easy',q:'Which is the closest star to Earth?',a:['Sirius','Polaris','The Sun','Vega'],c:2},
+  {cat:'science',diff:'easy',q:'What is H₂O commonly known as?',a:['Salt','Water','Oxygen','Hydrogen'],c:1},
+  {cat:'science',diff:'medium',q:'What is the chemical symbol for Gold?',a:['Ag','Gd','Au','Go'],c:2},
+  {cat:'science',diff:'medium',q:'Which gas makes up about 78% of Earth’s atmosphere?',a:['Oxygen','Nitrogen','Carbon dioxide','Argon'],c:1},
+  {cat:'science',diff:'medium',q:'What is the powerhouse of the cell?',a:['Nucleus','Ribosome','Mitochondria','Cytoplasm'],c:2},
+  {cat:'science',diff:'medium',q:'What is the hardest naturally occurring mineral?',a:['Quartz','Diamond','Topaz','Corundum'],c:1},
+  {cat:'science',diff:'medium',q:'Which planet has the most prominent ring system?',a:['Jupiter','Saturn','Uranus','Neptune'],c:1},
+  {cat:'science',diff:'medium',q:'What is the SI unit of electrical resistance?',a:['Volt','Ampere','Ohm','Watt'],c:2},
+  {cat:'science',diff:'medium',q:'Which blood type is known as the universal donor (red cells)?',a:['AB+','A−','O−','O+'],c:2},
+  {cat:'science',diff:'medium',q:'How many bones are in an adult human body?',a:['186','206','226','256'],c:1},
+  {cat:'science',diff:'hard',q:'What is the approximate speed of light in a vacuum?',a:['300,000 m/s','3,000 km/s','300,000 km/s','3,000,000 km/s'],c:2},
+  {cat:'science',diff:'hard',q:'Which subatomic particle carries a negative electric charge?',a:['Proton','Neutron','Electron','Positron'],c:2},
+  {cat:'science',diff:'hard',q:'What is the chemical symbol for Tungsten?',a:['Tu','Tg','W','Tn'],c:2},
+  {cat:'science',diff:'hard',q:'Which law states that every action has an equal and opposite reaction?',a:['Newton’s 1st Law','Newton’s 2nd Law','Newton’s 3rd Law','Ohm’s Law'],c:2},
+  {cat:'science',diff:'hard',q:'What is the pH value of pure neutral water at 25°C?',a:['5','7','9','14'],c:1},
+  {cat:'science',diff:'hard',q:'Which element has the atomic number 6?',a:['Oxygen','Nitrogen','Carbon','Boron'],c:2},
+  {cat:'science',diff:'hard',q:'What phenomenon causes a straw to look bent in a glass of water?',a:['Diffraction','Refraction','Polarization','Dispersion'],c:1},
+  {cat:'science',diff:'hard',q:'Which part of the brain primarily coordinates balance and posture?',a:['Cerebrum','Cerebellum','Hippocampus','Amygdala'],c:1},
+
+  // ================= GENERAL KNOWLEDGE (25: 9 easy, 8 medium, 8 hard) =================
+  {cat:'general',diff:'easy',q:'What is the capital of Japan?',a:['Seoul','Beijing','Bangkok','Tokyo'],c:3},
+  {cat:'general',diff:'easy',q:'Which ocean is the largest?',a:['Atlantic','Indian','Arctic','Pacific'],c:3},
+  {cat:'general',diff:'easy',q:'How many colours are traditionally named in a rainbow?',a:['5','6','7','8'],c:2},
+  {cat:'general',diff:'easy',q:'Which continent is the Sahara Desert in?',a:['Asia','Africa','Australia','South America'],c:1},
+  {cat:'general',diff:'easy',q:'What is the opposite of “ancient”?',a:['Old','Historic','Modern','Past'],c:2},
+  {cat:'general',diff:'easy',q:'Which instrument has black and white keys?',a:['Guitar','Piano','Flute','Drum'],c:1},
+  {cat:'general',diff:'easy',q:'How many minutes are there in 2 hours?',a:['100','110','120','130'],c:2},
+  {cat:'general',diff:'easy',q:'What is the largest planet in our solar system?',a:['Earth','Saturn','Jupiter','Neptune'],c:2},
+  {cat:'general',diff:'easy',q:'How many days are there in a leap year?',a:['364','365','366','367'],c:2},
+  {cat:'general',diff:'medium',q:'Which language is primarily spoken in Brazil?',a:['Spanish','Portuguese','French','English'],c:1},
+  {cat:'general',diff:'medium',q:'Who painted the Mona Lisa?',a:['Vincent van Gogh','Pablo Picasso','Leonardo da Vinci','Michelangelo'],c:2},
+  {cat:'general',diff:'medium',q:'Which country is home to the ancient city of Petra?',a:['Egypt','Jordan','Morocco','Greece'],c:1},
+  {cat:'general',diff:'medium',q:'In which year did the Titanic sink?',a:['1905','1912','1918','1923'],c:1},
+  {cat:'general',diff:'medium',q:'What is the smallest country in the world by area?',a:['Monaco','Vatican City','Malta','Liechtenstein'],c:1},
+  {cat:'general',diff:'medium',q:'Which river flows through the city of Paris?',a:['Thames','Danube','Seine','Rhine'],c:2},
+  {cat:'general',diff:'medium',q:'Which currency is used in the United Kingdom?',a:['Euro','Dollar','Pound Sterling','Franc'],c:2},
+  {cat:'general',diff:'medium',q:'How many continents are there on Earth?',a:['5','6','7','8'],c:2},
+  {cat:'general',diff:'hard',q:'What is the capital city of Australia?',a:['Sydney','Melbourne','Canberra','Perth'],c:2},
+  {cat:'general',diff:'hard',q:'Which treaty ended World War I in 1919?',a:['Treaty of Tordesillas','Treaty of Versailles','Treaty of Ghent','Treaty of Vienna'],c:1},
+  {cat:'general',diff:'hard',q:'Who wrote the play “The Tempest”?',a:['Christopher Marlowe','William Shakespeare','Ben Jonson','John Milton'],c:1},
+  {cat:'general',diff:'hard',q:'Which mountain range separates Europe from Asia?',a:['Alps','Andes','Ural Mountains','Carpathians'],c:2},
+  {cat:'general',diff:'hard',q:'What is the longest river in South America?',a:['Orinoco','Paraná','Amazon','São Francisco'],c:2},
+  {cat:'general',diff:'hard',q:'In what year was the United Nations founded?',a:['1942','1945','1948','1951'],c:1},
+  {cat:'general',diff:'hard',q:'Which city hosted the first modern Olympic Games in 1896?',a:['Paris','London','Athens','Rome'],c:2},
+  {cat:'general',diff:'hard',q:'Which strait separates Spain from Morocco?',a:['Bering Strait','Strait of Hormuz','Strait of Gibraltar','Strait of Malacca'],c:2},
+
+  // ================= ANIMALS (25: 9 easy, 8 medium, 8 hard) =================
+  {cat:'animals',diff:'easy',q:'Which animal is the largest mammal?',a:['African elephant','Blue whale','Giraffe','Hippopotamus'],c:1},
+  {cat:'animals',diff:'easy',q:'Which is the fastest land animal?',a:['Lion','Cheetah','Horse','Leopard'],c:1},
+  {cat:'animals',diff:'easy',q:'Which bird is famous for mimicking sounds?',a:['Eagle','Parrot','Penguin','Ostrich'],c:1},
+  {cat:'animals',diff:'easy',q:'What is a baby frog called?',a:['Cub','Calf','Tadpole','Chick'],c:2},
+  {cat:'animals',diff:'easy',q:'Which animal is known for changing its colour?',a:['Camel','Chameleon','Zebra','Panda'],c:1},
+  {cat:'animals',diff:'easy',q:'How many legs does a spider have?',a:['6','8','10','12'],c:1},
+  {cat:'animals',diff:'easy',q:'Which animal is often called the “ship of the desert”?',a:['Horse','Camel','Elephant','Donkey'],c:1},
+  {cat:'animals',diff:'easy',q:'What do pandas mainly eat?',a:['Fish','Bamboo','Grasshoppers','Fruit only'],c:1},
+  {cat:'animals',diff:'easy',q:'What is a group of lions called?',a:['Pack','Herd','Pride','Flock'],c:2},
+  {cat:'animals',diff:'medium',q:'Which mammal can truly fly?',a:['Flying squirrel','Bat','Sugar glider','Lemur'],c:1},
+  {cat:'animals',diff:'medium',q:'How many hearts does an octopus have?',a:['1','2','3','4'],c:2},
+  {cat:'animals',diff:'medium',q:'Which bird lays the largest egg?',a:['Albatross','Ostrich','Emu','Condor'],c:1},
+  {cat:'animals',diff:'medium',q:'What is a group of crows called?',a:['Flock','Murder','Colony','Parliament'],c:1},
+  {cat:'animals',diff:'medium',q:'Which animal has the longest neck?',a:['Ostrich','Giraffe','Camel','Llama'],c:1},
+  {cat:'animals',diff:'medium',q:'What do you call a baby kangaroo?',a:['Cub','Fawn','Joey','Kit'],c:2},
+  {cat:'animals',diff:'medium',q:'Which marine animal is known for producing pearls?',a:['Starfish','Oyster','Coral','Jellyfish'],c:1},
+  {cat:'animals',diff:'medium',q:'Which big cat cannot roar?',a:['Lion','Tiger','Cheetah','Jaguar'],c:2},
+  {cat:'animals',diff:'hard',q:'Which mammal lays eggs instead of giving birth to live young?',a:['Wombat','Platypus','Pangolin','Armadillo'],c:1},
+  {cat:'animals',diff:'hard',q:'What is the only bird known to fly backwards?',a:['Swift','Kingfisher','Hummingbird','Swallow'],c:2},
+  {cat:'animals',diff:'hard',q:'Which animal has blue blood due to copper-based hemocyanin?',a:['Tuna','Horseshoe crab','Frog','Penguin'],c:1},
+  {cat:'animals',diff:'hard',q:'How many stomachs does a cow have?',a:['1','2','3','4'],c:3},
+  {cat:'animals',diff:'hard',q:'What is the collective noun for a group of owls?',a:['Parliament','School','Pod','Crash'],c:0},
+  {cat:'animals',diff:'hard',q:'Which land mammal has the thickest fur?',a:['Polar bear','Sea otter','Arctic fox','Wolverine'],c:1},
+  {cat:'animals',diff:'hard',q:'What is the fastest bird in a dive (stoop)?',a:['Golden eagle','Peregrine falcon','Albatross','Gyrfalcon'],c:1},
+  {cat:'animals',diff:'hard',q:'Which insect has the longest migration on record?',a:['Honeybee','Monarch butterfly','Locust','Dragonfly'],c:1}
 ];
-let round=[],index=0,score=0,correct=0,streak=0,bestStreak=0,seconds=15,timerId=null,answered=false,soundOn=true,audio=null,roundBest=0;
-const $=id=>document.getElementById(id);const points={easy:75,medium:100,hard:150};
-function safeGet(key){try{return Number(localStorage.getItem(key)||0)}catch(e){return 0}}function safeSet(key,val){try{localStorage.setItem(key,String(val))}catch(e){}}
-function getPlayer(){const v=$('playerName').value.trim().replace(/[<>]/g,'').slice(0,16);return v||'Player'}
-function savePlayer(){try{localStorage.setItem('brainChallengeNicknameV1',getPlayer()==='Player'?'':getPlayer())}catch(e){}}
-function loadPlayer(){try{$('playerName').value=localStorage.getItem('brainChallengeNicknameV1')||''}catch(e){}}
-function bestKey(){return 'brainChallengeBestV5_'+$('category').value+'_'+$('difficulty').value}
-function updateBest(){const n=safeGet(bestKey());$('bestScore').textContent='🏆 Personal best: '+n+' points'}
-function show(id){['homeScreen','gameScreen','resultScreen'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
-function shuffle(list){const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function playTone(ok){if(!soundOn)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!audio)audio=new AC();const run=()=>{const now=audio.currentTime;(ok?[660,880,1040]:[260,190]).forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,now+i*.11);g.gain.exponentialRampToValueAtTime(.12,now+i*.11+.02);g.gain.exponentialRampToValueAtTime(.0001,now+i*.11+.17);o.connect(g);g.connect(audio.destination);o.start(now+i*.11);o.stop(now+i*.11+.18)})};if(audio.state==='suspended')audio.resume().then(run).catch(()=>{});else run()}catch(e){}}
-function startGame(){savePlayer();$('gamePlayer').textContent='Playing as: '+getPlayer();clearInterval(timerId);index=0;score=0;correct=0;streak=0;bestStreak=0;const cat=$('category').value;let pool=bank.filter(q=>cat==='all'||q.cat===cat);round=shuffle(pool).slice(0,cat==='all'?20:10).map(q=>{const order=shuffle(q.a.map((v,i)=>({v,correct:i===q.c})));return {...q,a:order.map(x=>x.v),c:order.findIndex(x=>x.correct),points:points[$('difficulty').value]}});show('gameScreen');renderQuestion()}
-function renderQuestion(){clearInterval(timerId);answered=false;seconds=15;const q=round[index];$('questionCount').textContent=`QUESTION ${index+1} / ${round.length}`;$('progress').style.width=(index/round.length*100)+'%';$('questionText').textContent=q.q;$('scoreLabel').textContent='⭐ '+score+' points';$('streakLabel').textContent='🔥 '+streak+' streak';$('feedback').textContent='';$('feedback').className='feedback';$('nextBtn').classList.add('hidden');$('timer').textContent='⏱ 15s';$('timer').classList.remove('warn');$('options').innerHTML='';q.a.forEach((a,i)=>{const b=document.createElement('button');b.type='button';b.className='option';const letter=document.createElement('span');letter.className='letter';letter.textContent=String.fromCharCode(65+i);const text=document.createElement('span');text.textContent=a;b.append(letter,text);b.addEventListener('click',()=>answer(i));$('options').appendChild(b)});timerId=setInterval(()=>{seconds--;$('timer').textContent='⏱ '+seconds+'s';if(seconds<=5)$('timer').classList.add('warn');if(seconds<=0){clearInterval(timerId);answer(-1)}},1000)}
-function answer(choice){if(answered)return;answered=true;clearInterval(timerId);const q=round[index],buttons=[...$('options').querySelectorAll('button')];buttons.forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add('correct');if(i===choice&&choice!==q.c)b.classList.add('wrong')});if(choice===q.c){score+=q.points;correct++;streak++;bestStreak=Math.max(bestStreak,streak);playTone(true);$('feedback').textContent='✓ Correct! +'+q.points+' points';$('feedback').className='feedback good'}else{streak=0;playTone(false);$('feedback').textContent=choice===-1?'⏰ Time is up! Correct answer: '+q.a[q.c]:'✕ Not quite. Correct answer: '+q.a[q.c];$('feedback').className='feedback bad'}$('scoreLabel').textContent='⭐ '+score+' points';$('streakLabel').textContent='🔥 '+streak+' streak';$('progress').style.width=((index+1)/round.length*100)+'%';$('nextBtn').textContent=index===round.length-1?'See My Results →':'Next Question →';$('nextBtn').classList.remove('hidden')}
-function next(){if(index<round.length-1){index++;renderQuestion()}else results()}
-function getLeaderboard(){try{const data=JSON.parse(localStorage.getItem('brainChallengeLeaderboardV1')||'[]');return Array.isArray(data)?data:[]}catch(e){return []}}
-function saveLeaderboardEntry(){try{const rows=getLeaderboard();rows.push({name:getPlayer(),score,accuracy:Math.round(correct/round.length*100),category:$('category').selectedOptions[0].textContent,difficulty:$('difficulty').value,when:new Date().toISOString()});rows.sort((a,b)=>b.score-a.score||b.accuracy-a.accuracy||new Date(b.when)-new Date(a.when));localStorage.setItem('brainChallengeLeaderboardV1',JSON.stringify(rows.slice(0,50)))}catch(e){}}
-function renderLeaderboard(){const box=$('leaderboardList');if(!box)return;const rows=getLeaderboard();if(!rows.length){box.className='leader-empty';box.textContent='No scores yet. Complete a challenge to appear here.';return}box.className='';box.innerHTML='';rows.slice(0,10).forEach((r,i)=>{const row=document.createElement('div');row.className='leader-row';const rank=document.createElement('div');rank.className='leader-rank';rank.textContent='#'+(i+1);const who=document.createElement('div');const name=document.createElement('div');name.className='leader-name';name.textContent=r.name;const meta=document.createElement('span');meta.className='leader-meta';meta.textContent=r.category+' · '+r.difficulty+' · '+r.accuracy+'% accuracy';who.append(name,meta);const pts=document.createElement('div');pts.className='leader-points';pts.textContent=r.score+' pts';row.append(rank,who,pts);box.appendChild(row)})}
-function results(){clearInterval(timerId);saveLeaderboardEntry();renderLeaderboard();show('resultScreen');$('resultPlayer').textContent='Player: '+getPlayer();const key=bestKey(),old=safeGet(key);const isBest=score>old;if(isBest)safeSet(key,score);roundBest=Math.max(old,score);updateBest();$('newBest').classList.toggle('hidden',!isBest);$('finalScore').textContent=score;$('scoreOutOf').textContent='POINTS · OUT OF '+(round.length*points[$('difficulty').value]);$('correctCount').textContent=correct+'/'+round.length;$('accuracy').textContent=Math.round(correct/round.length*100)+'%';$('bestStreak').textContent=bestStreak;let title='Keep going!',msg='Every round is a chance to improve.',icon='💪';const pct=correct/round.length;if(pct>=.9){title='Genius level!';msg='Outstanding! Your brain is on fire.';icon='🏆'}else if(pct>=.7){title='Brilliant work!';msg='Fantastic thinking. Keep that momentum!';icon='🌟'}else if(pct>=.5){title='Nice effort!';msg='You are getting stronger with every challenge.';icon='🚀'}$('resultTitle').textContent=title;$('resultMessage').textContent=msg;$('resultIcon').textContent=icon}
-$('playerName').addEventListener('change',savePlayer);$('playerName').addEventListener('keydown',e=>{if(e.key==='Enter')startGame()});$('startBtn').addEventListener('click',startGame);$('nextBtn').addEventListener('click',next);$('restartBtn').addEventListener('click',startGame);$('homeBtn').addEventListener('click',()=>{clearInterval(timerId);show('homeScreen');updateBest();renderLeaderboard()});$('refreshLeaderboard').addEventListener('click',renderLeaderboard);$('clearLeaderboard').addEventListener('click',()=>{if(confirm('Clear all saved leaderboard scores on this device?')){try{localStorage.removeItem('brainChallengeLeaderboardV1')}catch(e){}renderLeaderboard()}});$('category').addEventListener('change',updateBest);$('difficulty').addEventListener('change',updateBest);$('soundBtn').addEventListener('click',()=>{soundOn=!soundOn;$('soundBtn').textContent=soundOn?'🔊 Sound On':'🔇 Sound Off';if(soundOn)playTone(true)});$('shareBtn').addEventListener('click',async()=>{const text=`${getPlayer()} scored ${score} points in Brain Challenge! Can you beat me?`;if(navigator.share){try{await navigator.share({title:'Brain Challenge',text,url:location.href})}catch(e){}}else{try{await navigator.clipboard.writeText(text+' '+location.href);$('shareBtn').textContent='✓ Score copied!'}catch(e){$('shareBtn').textContent=text}}});loadPlayer();updateBest();renderLeaderboard();
-</script></body></html>
+
+const $ = id => document.getElementById(id);
+const basePoints = {easy:75, medium:100, hard:150};
+let round=[], index=0, score=0, correct=0, streak=0, bestStreak=0;
+let endAt=0, remainingMs=ROUND_MS, rafId=0, lastTickSec=15, answered=false, paused=false;
+let soundOn=true, audio=null, gameReadySent=false;
+
+// Safe YouTube Playables SDK adapter (no-op on standalone GitHub)
+const yt = {
+  readyFirst(){ try{ window.ytgame?.game?.firstFrameReady?.(); }catch{} },
+  readyPlay(){
+    if(gameReadySent) return;
+    gameReadySent = true;
+    try{ window.ytgame?.game?.gameReady?.(); }catch{}
+  },
+  sendScore(val){ try{ window.ytgame?.engagement?.sendScore?.({ value: val }); }catch{} },
+  bind(){
+    try{
+      window.ytgame?.system?.onAudioEnabledChange?.(enabled => {
+        soundOn = Boolean(enabled);
+        syncSoundBtn();
+      });
+      window.ytgame?.system?.onPause?.(() => pauseGame(true));
+      window.ytgame?.system?.onResume?.(() => pauseGame(false));
+    }catch{}
+  }
+};
+
+function safeGetNum(key){ try{ return Number(localStorage.getItem(key) || 0); }catch{ return 0; } }
+function safeSet(key, val){ try{ localStorage.setItem(key, String(val)); }catch{} }
+function getPlayer(){
+  const v = $('playerName').value.trim().replace(/[<>]/g,'').slice(0,16);
+  return v || 'Player';
+}
+function savePlayer(){ safeSet('brainChallengeNicknameV1', getPlayer()==='Player' ? '' : getPlayer()); }
+function loadPlayer(){
+  try{ $('playerName').value = localStorage.getItem('brainChallengeNicknameV1') || ''; }catch{}
+}
+function bestKey(){ return `brainChallengeBestV5_${$('category').value}_${$('difficulty').value}`; }
+function updateBest(){
+  const n = safeGetNum(bestKey());
+  $('bestScore').textContent = `🏆 Personal best: ${n} points`;
+}
+function syncSoundBtn(){
+  $('soundBtn').textContent = soundOn ? '🔊 Sound On' : '🔇 Sound Off';
+}
+function show(id){
+  ['homeScreen','gameScreen','resultScreen'].forEach(x => $(x).classList.toggle('hidden', x !== id));
+}
+function shuffle(list){
+  const a = [...list];
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+
+function playTone(kind){
+  if(!soundOn) return;
+  try{
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return;
+    if(!audio) audio = new AC();
+    const notes = kind === 'correct'
+      ? [660 + Math.min(streak,5)*45, 880 + Math.min(streak,5)*55, 1080]
+      : kind === 'tick' ? [920] : [260, 180];
+    const dur = kind === 'tick' ? 0.045 : 0.16;
+    const gainPeak = kind === 'tick' ? 0.045 : 0.11;
+    const run = () => {
+      const now = audio.currentTime;
+      notes.forEach((f,i) => {
+        const o = audio.createOscillator(), g = audio.createGain();
+        o.type = kind === 'tick' ? 'triangle' : 'sine';
+        o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, now + i*0.09);
+        g.gain.exponentialRampToValueAtTime(gainPeak, now + i*0.09 + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + i*0.09 + dur);
+        o.connect(g); g.connect(audio.destination);
+        o.start(now + i*0.09); o.stop(now + i*0.09 + dur + 0.02);
+      });
+    };
+    if(audio.state === 'suspended') audio.resume().then(run).catch(()=>{});
+    else run();
+  }catch{}
+}
+
+function stopTimer(){ cancelAnimationFrame(rafId); rafId = 0; }
+function pauseGame(shouldPause){
+  if($('gameScreen').classList.contains('hidden') || answered) return;
+  if(shouldPause && !paused){
+    paused = true;
+    remainingMs = Math.max(0, endAt - performance.now());
+    stopTimer();
+    $('pauseBanner').classList.remove('hidden');
+  }else if(!shouldPause && paused){
+    paused = false;
+    endAt = performance.now() + remainingMs;
+    $('pauseBanner').classList.add('hidden');
+    tickTimer();
+  }
+}
+
+function tickTimer(){
+  stopTimer();
+  const step = () => {
+    if(answered || paused) return;
+    remainingMs = Math.max(0, endAt - performance.now());
+    const pct = (remainingMs / ROUND_MS) * 100;
+    const secCeil = Math.ceil(remainingMs / 1000);
+    $('timer').textContent = `⏱ ${(remainingMs / 1000).toFixed(1)}s`;
+    $('timerBar').style.width = `${pct}%`;
+    $('timerBar').style.background = pct > 55 ? 'var(--green)' : pct > 28 ? 'var(--gold)' : 'var(--red)';
+    const warn = remainingMs <= 5000;
+    $('timer').classList.toggle('warn', warn);
+    if(warn && secCeil > 0 && secCeil !== lastTickSec){ lastTickSec = secCeil; playTone('tick'); }
+    if(remainingMs <= 0){ answer(-1); return; }
+    rafId = requestAnimationFrame(step);
+  };
+  rafId = requestAnimationFrame(step);
+}
+
+function buildRound(cat, diff){
+  const target = cat === 'all' ? 20 : 10;
+  const catPool = bank.filter(q => cat === 'all' || q.cat === cat);
+  const exact = shuffle(catPool.filter(q => q.diff === diff));
+  const fallback = shuffle(catPool.filter(q => q.diff !== diff));
+  return [...exact, ...fallback].slice(0, target).map(q => {
+    const order = shuffle(q.a.map((v,i) => ({v, ok: i === q.c})));
+    return { ...q, a: order.map(x => x.v), c: order.findIndex(x => x.ok), pts: basePoints[diff] };
+  });
+}
+
+function startGame(){
+  savePlayer();
+  stopTimer();
+  paused = false;
+  $('pauseBanner').classList.add('hidden');
+  $('gamePlayer').textContent = `Playing as: ${getPlayer()}`;
+  index = score = correct = streak = bestStreak = 0;
+  round = buildRound($('category').value, $('difficulty').value);
+  show('gameScreen');
+  renderQuestion();
+  yt.readyPlay();
+}
+
+function renderQuestion(){
+  stopTimer();
+  answered = false;
+  paused = false;
+  remainingMs = ROUND_MS;
+  endAt = performance.now() + ROUND_MS;
+  lastTickSec = 15;
+  const q = round[index];
+  $('questionCount').textContent = `QUESTION ${index+1} / ${round.length}`;
+  $('diffPill').textContent = q.diff.toUpperCase();
+  $('diffPill').className = `diff-pill ${q.diff}`;
+  $('progress').style.width = `${(index / round.length) * 100}%`;
+  $('questionText').textContent = q.q;
+  $('scoreLabel').textContent = `⭐ ${score} pts`;
+  $('streakLabel').textContent = `🔥 ${streak} streak`;
+  $('feedback').textContent = '';
+  $('feedback').className = 'feedback';
+  $('nextBtn').classList.add('hidden');
+  $('timer').textContent = '⏱ 15.0s';
+  $('timer').classList.remove('warn');
+  $('timerBar').style.width = '100%';
+  $('timerBar').style.background = 'var(--green)';
+  $('options').innerHTML = '';
+  q.a.forEach((a,i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'option';
+    b.style.animationDelay = `${i * 45}ms`;
+    const letter = document.createElement('span');
+    letter.className = 'letter';
+    letter.textContent = String.fromCharCode(65+i);
+    const text = document.createElement('span');
+    text.textContent = a;
+    b.append(letter, text);
+    b.addEventListener('click', () => answer(i));
+    $('options').appendChild(b);
+  });
+  tickTimer();
+}
+
+function answer(choice){
+  if(answered) return;
+  answered = true;
+  stopTimer();
+  const q = round[index];
+  const buttons = [...$('options').querySelectorAll('button')];
+  buttons.forEach((b,i) => {
+    b.disabled = true;
+    if(i === q.c) b.classList.add('correct');
+    if(i === choice && choice !== q.c) b.classList.add('wrong');
+  });
+  if(choice === q.c){
+    streak++;
+    bestStreak = Math.max(bestStreak, streak);
+    const speedBonus = Math.round((remainingMs / ROUND_MS) * (q.pts * 0.4));
+    const mult = streak >= 5 ? 1.5 : streak >= 3 ? 1.25 : 1;
+    const earned = Math.round((q.pts + speedBonus) * mult);
+    score += earned;
+    correct++;
+    playTone('correct');
+    $('feedback').textContent = `✓ +${earned} pts${mult > 1 ? ` (${mult}x streak)` : ''}`;
+    $('feedback').className = 'feedback good';
+  }else{
+    streak = 0;
+    playTone('wrong');
+    $('feedback').textContent = choice === -1 ? `⏰ Time up! Answer: ${q.a[q.c]}` : `✕ Answer: ${q.a[q.c]}`;
+    $('feedback').className = 'feedback bad';
+  }
+  $('scoreLabel').textContent = `⭐ ${score} pts`;
+  $('streakLabel').textContent = `🔥 ${streak} streak`;
+  $('progress').style.width = `${((index+1) / round.length) * 100}%`;
+  $('nextBtn').textContent = index === round.length - 1 ? 'See My Results →' : 'Next Question →';
+  $('nextBtn').classList.remove('hidden');
+}
+
+function next(){ if(index < round.length - 1){ index++; renderQuestion(); } else results(); }
+
+function getLeaderboard(){
+  try{
+    const data = JSON.parse(localStorage.getItem('brainChallengeLeaderboardV1') || '[]');
+    return Array.isArray(data) ? data : [];
+  }catch{ return []; }
+}
+function saveLeaderboardEntry(){
+  try{
+    const rows = getLeaderboard();
+    rows.push({
+      name: getPlayer(), score,
+      accuracy: Math.round((correct / round.length) * 100),
+      category: $('category').selectedOptions[0].textContent,
+      difficulty: $('difficulty').value,
+      when: new Date().toISOString()
+    });
+    rows.sort((a,b) => b.score - a.score || b.accuracy - a.accuracy || new Date(b.when) - new Date(a.when));
+    localStorage.setItem('brainChallengeLeaderboardV1', JSON.stringify(rows.slice(0,50)));
+  }catch{}
+}
+function renderLeaderboard(){
+  const box = $('leaderboardList');
+  const rows = getLeaderboard();
+  if(!rows.length){ box.className = 'leader-empty'; box.textContent = 'No scores yet. Complete a challenge to appear here.'; return; }
+  box.className = '';
+  box.innerHTML = '';
+  rows.slice(0,5).forEach((r,i) => {
+    const row = document.createElement('div');
+    row.className = 'leader-row';
+    const rank = document.createElement('div'); rank.className = 'leader-rank'; rank.textContent = `#${i+1}`;
+    const who = document.createElement('div');
+    const name = document.createElement('div'); name.className = 'leader-name'; name.textContent = r.name;
+    const meta = document.createElement('span'); meta.className = 'leader-meta'; meta.textContent = `${r.category} · ${r.difficulty} · ${r.accuracy}%`;
+    who.append(name, meta);
+    const pts = document.createElement('div'); pts.className = 'leader-points'; pts.textContent = `${r.score} pts`;
+    row.append(rank, who, pts);
+    box.appendChild(row);
+  });
+}
+
+function results(){
+  stopTimer();
+  saveLeaderboardEntry();
+  renderLeaderboard();
+  yt.sendScore(score);
+  show('resultScreen');
+  $('resultPlayer').textContent = `Player: ${getPlayer()}`;
+  const key = bestKey(), old = safeGetNum(key), isBest = score > old;
+  if(isBest) safeSet(key, score);
+  updateBest();
+  $('newBest').classList.toggle('hidden', !isBest);
+  $('finalScore').textContent = score;
+  const maxEst = Math.round(round.length * basePoints[$('difficulty').value] * 1.6);
+  $('scoreOutOf').textContent = `POINTS · ~${maxEst} MAX`;
+  $('correctCount').textContent = `${correct}/${round.length}`;
+  $('accuracy').textContent = `${Math.round((correct / round.length) * 100)}%`;
+  $('bestStreak').textContent = bestStreak;
+  const pct = correct / round.length;
+  let title='Keep going!', msg='Every round sharpens your recall.', icon='💪';
+  if(pct>=.9){ title='Genius level!'; msg='Outstanding speed and accuracy.'; icon='🏆'; }
+  else if(pct>=.7){ title='Brilliant work!'; msg='Great streak momentum.'; icon='🌟'; }
+  else if(pct>=.5){ title='Nice effort!'; msg='Solid foundation—run it back.'; icon='🚀'; }
+  $('resultTitle').textContent = title; $('resultMessage').textContent = msg; $('resultIcon').textContent = icon;
+}
+
+$('playerName').addEventListener('change', savePlayer);
+$('startBtn').addEventListener('click', startGame);
+$('nextBtn').addEventListener('click', next);
+$('restartBtn').addEventListener('click', startGame);
+$('resumeBtn').addEventListener('click', () => pauseGame(false));
+$('homeBtn').addEventListener('click', () => { stopTimer(); show('homeScreen'); updateBest(); renderLeaderboard(); });
+$('refreshLeaderboard').addEventListener('click', renderLeaderboard);
+$('clearLeaderboard').addEventListener('click', () => {
+  $('leaderActions').classList.add('hidden');
+  $('confirmClearActions').classList.remove('hidden');
+});
+$('cancelClearBtn').addEventListener('click', () => {
+  $('confirmClearActions').classList.add('hidden');
+  $('leaderActions').classList.remove('hidden');
+});
+$('confirmClearBtn').addEventListener('click', () => {
+  try{ localStorage.removeItem('brainChallengeLeaderboardV1'); }catch{}
+  $('confirmClearActions').classList.add('hidden');
+  $('leaderActions').classList.remove('hidden');
+  renderLeaderboard();
+});
+$('category').addEventListener('change', updateBest);
+$('difficulty').addEventListener('change', updateBest);
+$('soundBtn').addEventListener('click', () => {
+  soundOn = !soundOn; syncSoundBtn(); if(soundOn) playTone('correct');
+});
+$('shareBtn').addEventListener('click', async () => {
+  const text = `${getPlayer()} scored ${score} points in Brain Challenge!`;
+  if(navigator.share){ try{ await navigator.share({title:'Brain Challenge',text,url:location.href}); return; }catch{} }
+  try{ await navigator.clipboard.writeText(text); $('shareBtn').textContent='✓ Score copied!'; }catch{ $('shareBtn').textContent=text; }
+});
+document.addEventListener('visibilitychange', () => {
+  if(document.hidden) pauseGame(true);
+});
+document.addEventListener('keydown', e => {
+  if(!$('gameScreen').classList.contains('hidden') && !paused){
+    const k = e.key.toUpperCase();
+    const map = {A:0,'1':0,B:1,'2':1,C:2,'3':2,D:3,'4':3};
+    if(!answered && k in map){ const btns = $('options').querySelectorAll('button'); if(btns[map[k]]) btns[map[k]].click(); }
+    else if(answered && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); next(); }
+  }
+});
+
+yt.bind();
+loadPlayer();
+updateBest();
+renderLeaderboard();
+yt.readyFirst();
+</script>
+</body>
+</html>
