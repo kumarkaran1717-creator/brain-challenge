@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17152f">
+<title>Brain Challenge v4</title>
+<style>
+:root{--bg:#111027;--panel:#1d1a3d;--panel2:#282451;--text:#f8f7ff;--muted:#b9b6d5;--purple:#8b5cf6;--pink:#ec4899;--cyan:#22d3ee;--green:#34d399;--red:#fb7185}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 10% 10%,#30205f 0,transparent 35%),radial-gradient(circle at 90% 85%,#163d59 0,transparent 30%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;display:flex;justify-content:center;align-items:center;padding:18px}
+.app{width:100%;max-width:540px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:850;font-size:19px;letter-spacing:.2px}
+.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;font-size:23px;box-shadow:0 8px 25px #8b5cf655}
+.pill{background:#ffffff12;border:1px solid #ffffff20;color:var(--muted);padding:7px 11px;border-radius:99px;font-size:12px}
+.card{background:linear-gradient(160deg,#252149f2,#191733f5);border:1px solid #ffffff18;border-radius:26px;padding:24px;box-shadow:0 20px 60px #0005;backdrop-filter:blur(12px)}
+.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
+h1{font-size:clamp(30px,8vw,42px);line-height:1.08;margin:12px 0}
+p{color:var(--muted);line-height:1.6}
+.hero-art{height:125px;border-radius:20px;margin:22px 0;background:linear-gradient(120deg,#7045db,#d946a7 55%,#20b9d3);display:grid;place-items:center;font-size:64px;position:relative;overflow:hidden}
+.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #ffffff55;border-radius:50%;width:170px;height:170px}
+.hero-art:after{width:230px;height:230px}
+button{font:inherit;cursor:pointer;border:0}
+.secondary{width:100%;padding:14px 18px;border-radius:15px;background:#ffffff10;border:1px solid #ffffff30;color:white;font-weight:800;font-size:15px;margin-top:10px;transition:background .15s}.secondary:active{background:#ffffff20}\n.primary{width:100%;padding:15px 18px;border-radius:15px;background:linear-gradient(100deg,var(--purple),var(--pink));color:white;font-weight:850;font-size:16px;box-shadow:0 10px 25px #8b5cf644;transition:transform .15s}
+.primary:active,.option:active{transform:scale(.98)}
+.small-note{text-align:center;font-size:12px;margin:14px 0 0;color:#9692b8}
+.stats{display:flex;gap:10px;margin:18px 0}
+.stat{flex:1;background:#ffffff0c;border:1px solid #ffffff12;border-radius:14px;padding:11px;text-align:center}
+.stat b{display:block;font-size:19px}.stat span{font-size:11px;color:var(--muted)}
+.progress-wrap{height:8px;background:#ffffff18;border-radius:99px;overflow:hidden;margin:14px 0 20px}
+.progress{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));border-radius:99px;transition:width .25s}
+.question-meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}
+.timer{color:var(--cyan);font-weight:850;font-variant-numeric:tabular-nums}
+.timer.warning{color:var(--red)}
+.question{font-size:22px;line-height:1.35;margin:18px 0 20px;font-weight:800}
+.options{display:grid;gap:11px}
+.option{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:#ffffff0b;border:1px solid #ffffff20;border-radius:15px;padding:13px;color:var(--text);font-weight:650;transition:.15s}
+.option .letter{flex:0 0 32px;width:32px;height:32px;border-radius:10px;background:#ffffff14;display:grid;place-items:center;color:var(--cyan);font-weight:850}
+.option:disabled{cursor:default;opacity:1}
+.option.correct{border-color:var(--green);background:#34d39935;box-shadow:0 0 0 2px #34d39925;animation:pop .25s ease}
+.option.correct .letter{background:var(--green);color:#10251e}
+.option.wrong{border-color:var(--red);background:#fb718535;box-shadow:0 0 0 2px #fb718525;animation:shake .25s ease}
+.option.wrong .letter{background:var(--red);color:#35131b}
+.feedback{min-height:26px;margin:14px 0 8px;font-weight:750;font-size:14px}
+.feedback.good{color:var(--green);font-size:16px}.feedback.bad{color:var(--red);font-size:16px}\n@keyframes pop{50%{transform:scale(1.02)}}@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.next{margin-top:8px}
+.result{text-align:center}
+.result-icon{font-size:65px;margin:10px 0}
+.score-big{font-size:54px;font-weight:950;background:linear-gradient(90deg,var(--cyan),#c084fc,var(--pink));background-clip:text;-webkit-background-clip:text;color:transparent}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0}
+.result-grid .stat{padding:16px}
+.hidden{display:none!important}
+@media(max-width:390px){body{padding:12px}.card{padding:19px}.question{font-size:20px}.brand{font-size:17px}}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <div class="brand"><div class="logo">🧠</div><span>Brain Challenge <small style="color:#c4a5fd">v4</small></span></div>
+    <div class="pill">★ THINK FAST · HAVE FUN</div>
+  </header>
+
+  <section id="startScreen" class="card">
+    <div class="eyebrow">Ready to test your brain?</div>
+    <h1>Think fast.<br><span style="color:#c4a5fd">Score big.</span></h1>
+    <p>Take on 20 fun questions. You have 15 seconds for each one. How high can you score?</p>
+    <div class="hero-art">🧠✨</div>
+    <div class="stats">
+      <div class="stat"><b>20</b><span>QUESTIONS</span></div>
+      <div class="stat"><b>15 sec</b><span>PER QUESTION</span></div>
+      <div class="stat"><b>100</b><span>POINTS EACH</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px">
+      <label style="color:#b9b6d5;font-size:12px;font-weight:700">DIFFICULTY
+        <select id="difficulty" style="display:block;width:100%;margin-top:6px;padding:12px;border-radius:12px;background:#282451;color:white;border:1px solid #ffffff25">
+          <option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option>
+        </select>
+      </label>
+      <label style="color:#b9b6d5;font-size:12px;font-weight:700">CATEGORY
+        <select id="category" style="display:block;width:100%;margin-top:6px;padding:12px;border-radius:12px;background:#282451;color:white;border:1px solid #ffffff25">
+          <option value="all">All topics</option><option value="math">Maths</option><option value="science">Science</option><option value="general">General knowledge</option><option value="animals">Animals</option>
+        </select>
+      </label>
+    </div>
+    <div id="bestScore" class="small-note" style="margin:0 0 12px">🏅 Best score: 0</div>
+    <button class="primary" id="startBtn">Start Challenge&nbsp; →</button>
+    <div class="small-note">Choose a topic and difficulty. No sign-up. Just play!</div>
+  </section>
+
+  <section id="gameScreen" class="card hidden">
+    <div class="question-meta"><span id="questionCount">QUESTION 1 / 20</span><span class="timer" id="timer">⏱ 15s</span></div>
+    <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+    <div class="question" id="questionText"></div>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <button class="primary next hidden" id="nextBtn">Next Question&nbsp; →</button>
+  </section>
+
+  <section id="resultScreen" class="card result hidden">
+    <div class="eyebrow">Challenge complete</div>
+    <div class="result-icon" id="resultIcon">🏆</div>
+    <h1 id="resultTitle">Amazing work!</h1>
+    <p id="resultMessage">You completed the challenge.</p>
+    <div class="score-big" id="finalScore">0 / 2000</div>
+    <div class="result-grid">
+      <div class="stat"><b id="correctCount">0</b><span>CORRECT</span></div>
+      <div class="stat"><b id="wrongCount">0</b><span>INCORRECT / TIMEOUT</span></div>
+    </div>
+    <button class="primary" id="restartBtn">Try Again&nbsp; ↻</button>
+    <button class="secondary" id="homeBtn">⌂&nbsp; Home — Choose another category</button>
+    <div class="small-note">Keep practising and beat your best score!</div>
+  </section>
+</main>
+<script>
+const questions = [
+ {q:"Which planet is known as the Red Planet?",a:["Venus","Mars","Jupiter","Mercury"],c:1},
+ {q:"What is 12 × 8?",a:["86","92","96","108"],c:2},
+ {q:"Which animal is the largest mammal?",a:["African elephant","Blue whale","Giraffe","Hippopotamus"],c:1},
+ {q:"How many sides does a hexagon have?",a:["5","6","7","8"],c:1},
+ {q:"What is the capital of Japan?",a:["Seoul","Beijing","Bangkok","Tokyo"],c:3},
+ {q:"Which gas do plants absorb from the air?",a:["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],c:2},
+ {q:"What is 144 ÷ 12?",a:["10","11","12","14"],c:2},
+ {q:"Which ocean is the largest?",a:["Atlantic","Indian","Arctic","Pacific"],c:3},
+ {q:"How many colours are traditionally named in a rainbow?",a:["5","6","7","8"],c:2},
+ {q:"Which is the fastest land animal?",a:["Lion","Cheetah","Horse","Leopard"],c:1},
+ {q:"What is the square of 9?",a:["18","72","81","99"],c:2},
+ {q:"Which part of a plant usually absorbs water?",a:["Flower","Leaves","Stem","Roots"],c:3},
+ {q:"How many minutes are there in 2 hours?",a:["100","110","120","130"],c:2},
+ {q:"Which continent is the Sahara Desert in?",a:["Asia","Africa","Australia","South America"],c:1},
+ {q:"What is the opposite of 'ancient'?",a:["Old","Historic","Modern","Past"],c:2},
+ {q:"Which instrument has black and white keys?",a:["Guitar","Piano","Flute","Drum"],c:1},
+ {q:"What is 15% of 200?",a:["15","20","30","40"],c:2},
+ {q:"Which bird is famous for its ability to mimic sounds?",a:["Eagle","Parrot","Penguin","Ostrich"],c:1},
+ {q:"How many degrees are in a right angle?",a:["45°","60°","90°","180°"],c:2},
+ {q:"Which natural satellite orbits Earth?",a:["The Sun","The Moon","Mars","Venus"],c:1}
+];
+let current=0,score=0,correct=0,remaining=15,timerId=null,answered=false;
+let roundQuestions=[];
+const categories=["science","math","animals","math","general","science","math","general","general","animals","math","science","math","general","general","general","math","animals","math","science"];
+const difficultyPoints={easy:75,medium:100,hard:150};
+function updateBestScore(){
+ const best=Number(localStorage.getItem("brainChallengeBest")||0);
+ $("bestScore").textContent=`🏅 Best score: ${best}`;
+}
+let audioContext=null;
+function playTone(isCorrect){
+ try{
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return;
+  if(!audioContext)audioContext=new AudioCtx();
+  const ctx=audioContext;
+  const play=()=>{
+   const now=ctx.currentTime;
+   const notes=isCorrect?[660,880]:[260,190];
+   notes.forEach((frequency,i)=>{
+    const oscillator=ctx.createOscillator(),gain=ctx.createGain();
+    oscillator.type="sine";
+    oscillator.frequency.setValueAtTime(frequency,now+i*0.13);
+    gain.gain.setValueAtTime(0.0001,now+i*0.13);
+    gain.gain.exponentialRampToValueAtTime(0.16,now+i*0.13+0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001,now+i*0.13+0.18);
+    oscillator.connect(gain);gain.connect(ctx.destination);
+    oscillator.start(now+i*0.13);oscillator.stop(now+i*0.13+0.2);
+   });
+  };
+  if(ctx.state==="suspended")ctx.resume().then(play).catch(()=>{});
+  else play();
+ }catch(e){}
+}
+const $=id=>document.getElementById(id);
+function show(screen){["startScreen","gameScreen","resultScreen"].forEach(id=>$(id).classList.toggle("hidden",id!==screen));}
+function startGame(){
+ current=0;score=0;correct=0;
+ const chosen=$("category").value;
+ const difficulty=$("difficulty").value;
+ roundQuestions=questions.map((q,i)=>({...q,category:categories[i]})).filter(q=>chosen==="all"||q.category===chosen);
+ // A shorter round makes each selected topic focused; all topics uses the full set.
+ if(chosen!=="all")roundQuestions=roundQuestions.slice(0,5);
+ roundQuestions=roundQuestions.map(q=>({...q,points:difficultyPoints[difficulty]}));
+ show("gameScreen");renderQuestion();
+}
+function renderQuestion(){
+ clearInterval(timerId);answered=false;remaining=15;
+ const item=roundQuestions[current];
+ $("questionCount").textContent=`QUESTION ${current+1} / ${roundQuestions.length}`;
+ $("progress").style.width=`${(current/roundQuestions.length)*100}%`;
+ $("questionText").textContent=item.q;
+ $("feedback").textContent="";$("feedback").className="feedback";
+ $("nextBtn").classList.add("hidden");
+ $("timer").textContent="⏱ 15s";$("timer").classList.remove("warning");
+ $("options").innerHTML="";
+ item.a.forEach((answer,index)=>{
+  const button=document.createElement("button");
+  button.className="option";
+  button.innerHTML=`<span class="letter">${String.fromCharCode(65+index)}</span><span></span>`;
+  button.querySelector("span:last-child").textContent=answer;
+  button.addEventListener("click",()=>chooseAnswer(index));
+  $("options").appendChild(button);
+ });
+ timerId=setInterval(()=>{
+  remaining--;
+  $("timer").textContent=`⏱ ${remaining}s`;
+  if(remaining<=5)$("timer").classList.add("warning");
+  if(remaining<=0){clearInterval(timerId);chooseAnswer(-1);}
+ },1000);
+}
+function chooseAnswer(index){
+ if(answered)return;
+ answered=true;clearInterval(timerId);
+ const item=roundQuestions[current],buttons=[...$("options").querySelectorAll("button")];
+ buttons.forEach((button,i)=>{button.disabled=true;if(i===item.c)button.classList.add("correct");else if(i===index)button.classList.add("wrong");});
+ if(index===item.c){score+=item.points;correct++;playTone(true);$("feedback").textContent=`✓ Correct! +${item.points} points`;$("feedback").className="feedback good";}
+ else if(index===-1){playTone(false);$("feedback").textContent=`⏰ Time's up! Correct answer: ${item.a[item.c]}`;$("feedback").className="feedback bad";}
+ else{playTone(false);$("feedback").textContent=`✕ Not quite. Correct answer: ${item.a[item.c]}`;$("feedback").className="feedback bad";}
+ $("progress").style.width=`${((current+1)/roundQuestions.length)*100}%`;
+ $("nextBtn").textContent=current===roundQuestions.length-1?"See My Results →":"Next Question →";
+ $("nextBtn").classList.remove("hidden");
+}
+function nextQuestion(){if(current<roundQuestions.length-1){current++;renderQuestion();}else showResults();}
+function showResults(){
+ clearInterval(timerId);show("resultScreen");
+ const wrong=roundQuestions.length-correct;
+ const best=Number(localStorage.getItem("brainChallengeBest")||0);
+ if(score>best)localStorage.setItem("brainChallengeBest",String(score));
+ updateBestScore();
+ $("finalScore").textContent=`${score} / ${roundQuestions.reduce((sum,q)=>sum+q.points,0)}`;
+ $("correctCount").textContent=correct;
+ $("wrongCount").textContent=wrong;
+ let title,message,icon;
+ if(correct>=Math.ceil(roundQuestions.length*0.9)){title="Genius level!";message="Incredible! Your brain is on fire. 🔥";icon="🏆";}
+ else if(correct>=Math.ceil(roundQuestions.length*0.7)){title="Brilliant work!";message="Great thinking! You're doing really well.";icon="🌟";}
+ else if(correct>=Math.ceil(roundQuestions.length*0.5)){title="Nice effort!";message="Good job. A little more practice will take you higher.";icon="🚀";}
+ else{title="Keep going!";message="Every challenge makes you sharper. Try again!";icon="💪";}
+ $("resultTitle").textContent=title;$("resultMessage").textContent=message;$("resultIcon").textContent=icon;
+}
+$("startBtn").addEventListener("click",startGame);
+$("nextBtn").addEventListener("click",nextQuestion);
+$("restartBtn").addEventListener("click",startGame);
+$("homeBtn").addEventListener("click",()=>{clearInterval(timerId);show("startScreen");updateBestScore();});
+updateBestScore();
+</script>
+</body>
+</html>
