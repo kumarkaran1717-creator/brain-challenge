@@ -198,11 +198,11 @@ button{cursor:pointer;touch-action:manipulation}
     </div>
 
     <div class="leaderboard">
-      <h2>🏅 Personal Leaderboard</h2>
+      <h2>🏅 Global Leaderboard</h2>
       <div id="leaderboardList" class="leader-empty">Complete a challenge to appear here.</div>
       <div class="leader-actions" id="leaderActions">
         <button class="secondary" id="refreshLeaderboard" type="button">↻ Refresh</button>
-        <button class="secondary" id="clearLeaderboard" type="button">Clear scores</button>
+        <button class="secondary" id="clearLeaderboard" type="button">Clear this device’s scores</button>
       </div>
       <div class="leader-actions hidden" id="confirmClearActions">
         <button class="secondary danger" id="confirmClearBtn" type="button">Confirm clear</button>
@@ -259,7 +259,15 @@ button{cursor:pointer;touch-action:manipulation}
   <div class="footer">BRAIN CHALLENGE · THINK FAST · HAVE FUN</div>
 </main>
 
-<script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getFirestore, collection, addDoc, getDocs, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+const firebaseConfig = { apiKey:"AIzaSyDVGEcKIvhSBIM8qFZ3UkNw2JG3JAmv2z4", authDomain:"quiz-game-a3dd5.firebaseapp.com", projectId:"quiz-game-a3dd5", storageBucket:"quiz-game-a3dd5.firebasestorage.app", messagingSenderId:"888342993393", appId:"1:888342993393:web:6b819946a4e1fdbbdf0c50", measurementId:"G-YR899P3EKP" };
+const firebaseApp = initializeApp(firebaseConfig);
+const auth = getAuth(firebaseApp);
+const db = getFirestore(firebaseApp);
+const firebaseReady = signInAnonymously(auth);
 const ROUND_MS = 15000;
 const bank = [
   // ================= MATHS (25: 9 easy, 8 medium, 8 hard) =================
@@ -596,44 +604,27 @@ function getLeaderboard(){
     return Array.isArray(data) ? data : [];
   }catch{ return []; }
 }
-function saveLeaderboardEntry(){
-  try{
-    const rows = getLeaderboard();
-    rows.push({
-      name: getPlayer(), score,
-      accuracy: Math.round((correct / round.length) * 100),
-      category: $('category').selectedOptions[0].textContent,
-      difficulty: $('difficulty').value,
-      when: new Date().toISOString()
-    });
-    rows.sort((a,b) => b.score - a.score || b.accuracy - a.accuracy || new Date(b.when) - new Date(a.when));
-    localStorage.setItem('brainChallengeLeaderboardV1', JSON.stringify(rows.slice(0,50)));
-  }catch{}
+async function saveLeaderboardEntry(){
+  const entry = { name:getPlayer(), score, accuracy:Math.round((correct / round.length)*100), category:$('category').selectedOptions[0].textContent, difficulty:$('difficulty').value, when:new Date().toISOString() };
+  try { const rows=getLeaderboard(); rows.push(entry); rows.sort((a,b)=>b.score-a.score); localStorage.setItem('brainChallengeLeaderboardV1',JSON.stringify(rows.slice(0,50))); } catch {}
+  try { await firebaseReady; await addDoc(collection(db,'scores'), {...entry, uid:auth.currentUser.uid, createdAt:serverTimestamp()}); }
+  catch(e) { console.error('Could not save global score:',e); alert('Your score could not be saved globally. Please check your connection and Firebase settings.'); }
 }
-function renderLeaderboard(){
-  const box = $('leaderboardList');
-  const rows = getLeaderboard();
-  if(!rows.length){ box.className = 'leader-empty'; box.textContent = 'No scores yet. Complete a challenge to appear here.'; return; }
-  box.className = '';
-  box.innerHTML = '';
-  rows.slice(0,5).forEach((r,i) => {
-    const row = document.createElement('div');
-    row.className = 'leader-row';
-    const rank = document.createElement('div'); rank.className = 'leader-rank'; rank.textContent = `#${i+1}`;
-    const who = document.createElement('div');
-    const name = document.createElement('div'); name.className = 'leader-name'; name.textContent = r.name;
-    const meta = document.createElement('span'); meta.className = 'leader-meta'; meta.textContent = `${r.category} · ${r.difficulty} · ${r.accuracy}%`;
-    who.append(name, meta);
-    const pts = document.createElement('div'); pts.className = 'leader-points'; pts.textContent = `${r.score} pts`;
-    row.append(rank, who, pts);
-    box.appendChild(row);
-  });
+async function renderLeaderboard(){
+  const box=$('leaderboardList'); box.className='leader-empty'; box.textContent='Loading global scores…';
+  try {
+    await firebaseReady;
+    const snap=await getDocs(query(collection(db,'scores'),orderBy('score','desc'),limit(5)));
+    const rows=snap.docs.map(d=>d.data());
+    if(!rows.length){box.textContent='No global scores yet. Complete a challenge to appear here.';return;}
+    box.className=''; box.innerHTML='';
+    rows.forEach((r,i)=>{const row=document.createElement('div');row.className='leader-row';const rank=document.createElement('div');rank.className='leader-rank';rank.textContent=`#${i+1}`;const who=document.createElement('div');const name=document.createElement('div');name.className='leader-name';name.textContent=r.name;const meta=document.createElement('span');meta.className='leader-meta';meta.textContent=`${r.category} · ${r.difficulty} · ${r.accuracy}%`;who.append(name,meta);const pts=document.createElement('div');pts.className='leader-points';pts.textContent=`${r.score} pts`;row.append(rank,who,pts);box.appendChild(row);});
+  } catch(e) { console.error('Leaderboard load failed:',e); box.className='leader-empty';box.textContent='Could not load global scores. Check your Firebase settings and internet connection.'; }
 }
 
 function results(){
   stopTimer();
-  saveLeaderboardEntry();
-  renderLeaderboard();
+  void saveLeaderboardEntry().then(() => renderLeaderboard());
   yt.sendScore(score);
   show('resultScreen');
   $('resultPlayer').textContent = `Player: ${getPlayer()}`;
